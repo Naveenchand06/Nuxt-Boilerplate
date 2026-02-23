@@ -10,7 +10,7 @@ const columns = [{
   header: 'Description'
 }]
 
-const features = [{
+const features: { feature: string, status: string, statusColor: 'success' | 'primary' | 'neutral' | 'secondary' | 'info' | 'warning' | 'error', description: string }[] = [{
   feature: 'Nuxt 4',
   status: 'Ready',
   statusColor: 'success',
@@ -18,22 +18,23 @@ const features = [{
 }, {
   feature: 'Nuxt UI v4',
   status: 'Integrated',
-  statusColor: 'info',
+  statusColor: 'primary',
   description: 'Built on Radix Vue and TanStack Table.'
 }, {
   feature: 'Tailwind 4',
   status: 'Enabled',
-  statusColor: 'primary',
+  statusColor: 'success',
   description: 'Modern CSS-first framework.'
 }, {
   feature: 'Dark Mode',
   status: 'Native',
-  statusColor: 'secondary',
+  statusColor: 'neutral',
   description: 'Seamless theme switching.'
 }]
 
 const navItems = [
   { label: 'Explore', icon: 'i-heroicons-sparkles', to: '/' },
+  { label: 'Workflow Editor', icon: 'i-heroicons-share', to: '/flow' },
   { label: 'Login Page', icon: 'i-heroicons-lock-closed', to: '/login' },
   { label: 'Components', icon: 'i-heroicons-cube', to: '#' },
   { label: 'Documentation', icon: 'i-heroicons-book-open', to: '#' }
@@ -72,8 +73,8 @@ const steps = [
       </div>
 
       <div class="p-4 border-t border-gray-100 dark:border-gray-800">
-        <UButton block to="/login" variant="ghost" color="gray" icon="i-heroicons-arrow-left-on-rectangle">
-          Sign In Example
+        <UButton block to="/" variant="ghost" color="neutral" icon="i-heroicons-arrow-left">
+          Back to Dashboard
         </UButton>
       </div>
     </aside>
@@ -85,7 +86,7 @@ const steps = [
         <UBreadcrumb :items="[{ label: 'Home' }, { label: 'Explore' }]" />
         <div class="flex items-center space-x-4">
           <UColorModeButton />
-          <UButton color="primary" variant="solid">Get Started</UButton>
+          <UButton color="neutral" icon="i-heroicons-cloud-arrow-up">Save Workflow</UButton>
         </div>
       </header>
 
@@ -105,7 +106,7 @@ const steps = [
             </p>
             <div class="flex items-center space-x-4 pt-4">
               <UButton size="xl" color="primary">View Docs</UButton>
-              <UButton size="xl" variant="ghost" color="gray" icon="i-heroicons-play-circle">Watch Demo</UButton>
+              <UButton size="xl" variant="ghost" color="neutral" icon="i-heroicons-play-circle">Watch Demo</UButton>
             </div>
           </div>
         </section>
